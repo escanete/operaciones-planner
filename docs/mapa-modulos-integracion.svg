@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1360" viewBox="0 0 1900 1360">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed" />
+  </marker>
+  <marker id="arrowGray" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L0,6 L9,3 z" fill="#475569" />
+  </marker>
+  <style>
+    .note { font-family: Segoe UI, Arial; font-size: 12px; fill: #334155; }
+    .section { font-family: Segoe UI, Arial; font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .small { font-family: Segoe UI, Arial; font-size: 11px; fill: #475569; }
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="950" y="42" font-family="Segoe UI, Arial" font-size="30" font-weight="800" fill="#0f172a" text-anchor="middle">Plataforma Operaciones - Mapa de módulos e integración (visión objetivo)</text>
+<text x="950" y="68" font-family="Segoe UI, Arial" font-size="13" fill="#475569" text-anchor="middle">Borrador editable para Visio: define qué tiene el módulo actual, qué módulos nuevos crear y qué datos se sincronizan.</text>
+
+<rect x="60" y="90" width="1780" height="90" rx="14" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<text x="90" y="125" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="#0f172a">Panel principal / selector de módulos</text>
+<text x="90" y="150" class="small">El usuario entra a la plataforma y se mueve entre módulos. Administración define permisos por módulo.</text>
+<rect x="520" y="113" width="112" height="34" rx="17" fill="#fde68a" stroke="#334155" stroke-width="1.2"/><text x="576.0" y="135" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">CRM (nuevo)</text>
+<rect x="700" y="113" width="264" height="34" rx="17" fill="#bfdbfe" stroke="#334155" stroke-width="1.2"/><text x="832.0" y="135" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Planner / Operaciones (actual)</text>
+<rect x="980" y="113" width="168" height="34" rx="17" fill="#bbf7d0" stroke="#334155" stroke-width="1.2"/><text x="1064.0" y="135" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Inventario (nuevo)</text>
+<rect x="1190" y="113" width="248" height="34" rx="17" fill="#e9d5ff" stroke="#334155" stroke-width="1.2"/><text x="1314.0" y="135" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Administración (transversal)</text>
+<rect x="60" y="220" width="520" height="520" rx="12" ry="12" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+<rect x="60" y="220" width="520" height="40" rx="12" ry="12" fill="#b45309"/>
+<rect x="60" y="244" width="520" height="16" fill="#b45309"/>
+<text x="320.0" y="245" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="white" text-anchor="middle">MÓDULO CRM (PROPUESTO)</text>
+<text x="74" y="280" font-family="Segoe UI, Arial" font-size="12" font-style="italic" fill="#475569">Origen comercial. Crea la oferta y, al aprobarse, dispara la ejecución.</text>
+<text x="74" y="300" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">Oferta técnica (ficha tipo &quot;Canva&quot;)</text>
+<circle cx="78" cy="315" r="2.5" fill="#475569"/>
+<text x="88" y="319" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Plantilla visual de oferta (portada, secciones, imágenes)</text>
+<circle cx="78" cy="334" r="2.5" fill="#475569"/>
+<text x="88" y="338" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Datos: cliente, contacto, fecha, responsable comercial</text>
+<circle cx="78" cy="353" r="2.5" fill="#475569"/>
+<text x="88" y="357" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Alcance/propuesta: descripción, condiciones, validez</text>
+<circle cx="78" cy="372" r="2.5" fill="#475569"/>
+<text x="88" y="376" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Proyecto propuesto (nombre, código, fechas estimadas)</text>
+<circle cx="78" cy="391" r="2.5" fill="#475569"/>
+<text x="88" y="395" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Actividades / tareas / subtareas ofertadas</text>
+<circle cx="78" cy="410" r="2.5" fill="#475569"/>
+<text x="88" y="414" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Materiales/servicios cotizados y montos</text>
+<circle cx="78" cy="429" r="2.5" fill="#475569"/>
+<text x="88" y="433" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Estado: BORRADOR → ENVIADA → APROBADA / RECHAZADA</text>
+<circle cx="78" cy="448" r="2.5" fill="#475569"/>
+<text x="88" y="452" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Versionado de oferta y PDF/compartir</text>
+<text x="74" y="471" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">Gestión comercial</text>
+<circle cx="78" cy="486" r="2.5" fill="#475569"/>
+<text x="88" y="490" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Clientes y contactos (maestro comercial)</text>
+<circle cx="78" cy="505" r="2.5" fill="#475569"/>
+<text x="88" y="509" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Oportunidades / seguimiento / pipeline</text>
+<circle cx="78" cy="524" r="2.5" fill="#475569"/>
+<text x="88" y="528" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Historial de ofertas por cliente</text>
+<text x="74" y="547" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">Lo que debe ver del Planner</text>
+<circle cx="78" cy="562" r="2.5" fill="#475569"/>
+<text x="88" y="566" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">% avance real del proyecto</text>
+<circle cx="78" cy="581" r="2.5" fill="#475569"/>
+<text x="88" y="585" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Estado, fechas reales, hitos cumplidos</text>
+<circle cx="78" cy="600" r="2.5" fill="#475569"/>
+<text x="88" y="604" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Consumo/materiales y observaciones</text>
+<rect x="690" y="220" width="560" height="520" rx="12" ry="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+<rect x="690" y="220" width="560" height="40" rx="12" ry="12" fill="#1d4ed8"/>
+<rect x="690" y="244" width="560" height="16" fill="#1d4ed8"/>
+<text x="970.0" y="245" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="white" text-anchor="middle">MÓDULO PLANNER / OPERACIONES (ACTUAL)</text>
+<text x="704" y="280" font-family="Segoe UI, Arial" font-size="12" font-style="italic" fill="#475569">Ejecución y planificación real. Fuente de verdad del avance operativo.</text>
+<text x="704" y="300" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">Ya existe hoy (Operaciones Planner)</text>
+<circle cx="708" cy="315" r="2.5" fill="#475569"/>
+<text x="718" y="319" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Clientes (nombre, código, contacto, email, teléfono)</text>
+<circle cx="708" cy="334" r="2.5" fill="#475569"/>
+<text x="718" y="338" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Proyectos (estado, fechas, % avance, subproyectos, dependencias)</text>
+<circle cx="708" cy="353" r="2.5" fill="#475569"/>
+<text x="718" y="357" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">WBS: Actividad → Tarea → Subtarea (avance por roll-up)</text>
+<circle cx="708" cy="372" r="2.5" fill="#475569"/>
+<text x="718" y="376" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Asignaciones: recurso + proyecto + tipo actividad + fechas/horas</text>
+<circle cx="708" cy="391" r="2.5" fill="#475569"/>
+<text x="718" y="395" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Recursos: personas, vehículos, equipos, herramientas</text>
+<circle cx="708" cy="410" r="2.5" fill="#475569"/>
+<text x="718" y="414" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Organización: departamentos, equipos, cargos</text>
+<circle cx="708" cy="429" r="2.5" fill="#475569"/>
+<text x="718" y="433" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Catálogos: tipos actividad, etiquetas, catálogo materiales</text>
+<circle cx="708" cy="448" r="2.5" fill="#475569"/>
+<text x="718" y="452" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Materiales por proyecto (estado, cantidad, unidad)</text>
+<circle cx="708" cy="467" r="2.5" fill="#475569"/>
+<text x="718" y="471" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Reportes: utilización, ocupación, carga, próximos a vencer</text>
+<circle cx="708" cy="486" r="2.5" fill="#475569"/>
+<text x="718" y="490" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Integraciones actuales: Outlook, SharePoint, Zoho (base), MCP</text>
+<text x="704" y="509" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">Lo que debe recibir del CRM</text>
+<circle cx="708" cy="524" r="2.5" fill="#475569"/>
+<text x="718" y="528" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Proyecto creado desde oferta aprobada</text>
+<circle cx="708" cy="543" r="2.5" fill="#475569"/>
+<text x="718" y="547" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Cliente/contacto y datos comerciales base</text>
+<circle cx="708" cy="562" r="2.5" fill="#475569"/>
+<text x="718" y="566" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Actividades/tareas/subtareas ofertadas (estructura inicial)</text>
+<circle cx="708" cy="581" r="2.5" fill="#475569"/>
+<text x="718" y="585" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Materiales/alcance comprometido</text>
+<rect x="1320" y="220" width="520" height="520" rx="12" ry="12" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+<rect x="1320" y="220" width="520" height="40" rx="12" ry="12" fill="#15803d"/>
+<rect x="1320" y="244" width="520" height="16" fill="#15803d"/>
+<text x="1580.0" y="245" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="white" text-anchor="middle">MÓDULO INVENTARIO (PROPUESTO)</text>
+<text x="1334" y="280" font-family="Segoe UI, Arial" font-size="12" font-style="italic" fill="#475569">Control de stock y materiales. Se conecta con materiales de proyecto y ofertas.</text>
+<text x="1334" y="300" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">Inventario (propuesto)</text>
+<circle cx="1338" cy="315" r="2.5" fill="#475569"/>
+<text x="1348" y="319" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Catálogo maestro de ítems/materiales/herramientas</text>
+<circle cx="1338" cy="334" r="2.5" fill="#475569"/>
+<text x="1348" y="338" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Bodegas/ubicaciones y stock por ubicación</text>
+<circle cx="1338" cy="353" r="2.5" fill="#475569"/>
+<text x="1348" y="357" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Movimientos: ingreso, egreso, reserva, devolución, ajuste</text>
+<circle cx="1338" cy="372" r="2.5" fill="#475569"/>
+<text x="1348" y="376" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Stock mínimo, alertas y trazabilidad</text>
+<circle cx="1338" cy="391" r="2.5" fill="#475569"/>
+<text x="1348" y="395" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Asignación/reserva de materiales a proyecto</text>
+<circle cx="1338" cy="410" r="2.5" fill="#475569"/>
+<text x="1348" y="414" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Estado del material en proyecto (solicitado/entregado/instalado/devuelto)</text>
+<circle cx="1338" cy="429" r="2.5" fill="#475569"/>
+<text x="1348" y="433" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Herramientas/activos serializados (vinculo a Recurso/Herramienta)</text>
+<text x="1334" y="452" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">Lo que debe ver del Planner</text>
+<circle cx="1338" cy="467" r="2.5" fill="#475569"/>
+<text x="1348" y="471" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Qué proyecto/actividad necesita materiales</text>
+<circle cx="1338" cy="486" r="2.5" fill="#475569"/>
+<text x="1348" y="490" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Fechas de uso y responsable/recurso</text>
+<circle cx="1338" cy="505" r="2.5" fill="#475569"/>
+<text x="1348" y="509" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Cantidades planificadas vs consumidas</text>
+<text x="1334" y="528" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">Lo que debe entregar al Planner/CRM</text>
+<circle cx="1338" cy="543" r="2.5" fill="#475569"/>
+<text x="1348" y="547" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Disponibilidad real de stock</text>
+<circle cx="1338" cy="562" r="2.5" fill="#475569"/>
+<text x="1348" y="566" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Costo/valorización (si se requiere)</text>
+<circle cx="1338" cy="581" r="2.5" fill="#475569"/>
+<text x="1348" y="585" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Confirmación de entrega/devolución</text>
+<rect x="60" y="800" width="620" height="220" rx="12" ry="12" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.8"/>
+<rect x="60" y="800" width="620" height="40" rx="12" ry="12" fill="#7e22ce"/>
+<rect x="60" y="824" width="620" height="16" fill="#7e22ce"/>
+<text x="370.0" y="825" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="white" text-anchor="middle">MÓDULO ADMINISTRACIÓN (PROPUESTO TRANSVERSAL)</text>
+<text x="74" y="860" font-family="Segoe UI, Arial" font-size="12" font-style="italic" fill="#475569">Gobierna accesos, catálogos comunes y configuración.</text>
+<text x="74" y="880" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">Administración transversal</text>
+<circle cx="78" cy="895" r="2.5" fill="#475569"/>
+<text x="88" y="899" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Usuarios, roles y permisos por módulo (CRM/Planner/Inventario)</text>
+<circle cx="78" cy="914" r="2.5" fill="#475569"/>
+<text x="88" y="918" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Empresas/sucursales/áreas (si aplica)</text>
+<circle cx="78" cy="933" r="2.5" fill="#475569"/>
+<text x="88" y="937" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Catálogos compartidos: clientes, contactos, tipos, etiquetas</text>
+<circle cx="78" cy="952" r="2.5" fill="#475569"/>
+<text x="88" y="956" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Plantillas de oferta técnica (diseño Canva-like)</text>
+<circle cx="78" cy="971" r="2.5" fill="#475569"/>
+<text x="88" y="975" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Reglas de sincronización y aprobación</text>
+<circle cx="78" cy="990" r="2.5" fill="#475569"/>
+<text x="88" y="994" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Auditoría global / bitácora de cambios</text>
+<circle cx="78" cy="1009" r="2.5" fill="#475569"/>
+<text x="88" y="1013" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Integraciones y parámetros (correo, SharePoint, etc.)</text>
+<rect x="730" y="800" width="1110" height="220" rx="12" ry="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+<rect x="730" y="800" width="1110" height="40" rx="12" ry="12" fill="#7c3aed"/>
+<rect x="730" y="824" width="1110" height="16" fill="#7c3aed"/>
+<text x="1285.0" y="825" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="white" text-anchor="middle">FLUJO DE INTEGRACIÓN / QUÉ SE SINCRONIZA</text>
+<text x="744" y="860" font-family="Segoe UI, Arial" font-size="12" font-style="italic" fill="#475569">Esto es lo que hay que definir en detalle en la sesión de diseño.</text>
+<text x="744" y="880" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">Sincronizaciones clave (definir regla por cada una)</text>
+<text x="744" y="899" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">1) Cliente/Contacto: CRM ↔ Planner (maestro compartido, evitar duplicados).</text>
+<text x="744" y="918" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">2) Oferta aprobada: CRM → Planner crea Proyecto + WBS inicial + materiales comprometidos.</text>
+<text x="744" y="937" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">3) Avance ejecución: Planner → CRM actualiza % avance, estado, fechas reales, hitos.</text>
+<text x="744" y="956" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">4) Materiales solicitados: Planner → Inventario reserva/solicita stock para proyecto.</text>
+<text x="744" y="975" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">5) Stock/movimientos: Inventario → Planner confirma entrega, devolución y disponibilidad.</text>
+<text x="744" y="994" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">6) Catálogo materiales: Inventario ↔ Planner (mismo ítem, misma unidad/código).</text>
+<text x="744" y="1013" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">7) Usuarios/permisos: Administración → todos los módulos.</text>
+<text x="744" y="1032" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">8) Documentos/oferta: CRM guarda oferta; Planner puede ver la oferta aprobada asociada.</text>
+<line x1="580" y1="360" x2="690" y2="360" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrow)" />
+<rect x="534.2" y="340.0" width="201.6" height="18" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="0.8" opacity="0.96"/>
+<text x="635.0" y="353.0" font-family="Segoe UI, Arial" font-size="10.5" font-weight="600" fill="#7c3aed" text-anchor="middle">Oferta aprobada -&gt; crea Proyecto/WBS</text>
+<line x1="690" y1="430" x2="580" y2="430" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="8,5" marker-end="url(#arrow)" />
+<rect x="559.4" y="410.0" width="151.2" height="18" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="0.8" opacity="0.96"/>
+<text x="635.0" y="423.0" font-family="Segoe UI, Arial" font-size="10.5" font-weight="600" fill="#2563eb" text-anchor="middle">Avance/estado/fechas reales</text>
+<line x1="1250" y1="430" x2="1320" y2="430" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arrow)" />
+<rect x="1206.6" y="410.0" width="156.79999999999998" height="18" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="0.8" opacity="0.96"/>
+<text x="1285.0" y="423.0" font-family="Segoe UI, Arial" font-size="10.5" font-weight="600" fill="#7c3aed" text-anchor="middle">Solicitud/reserva materiales</text>
+<line x1="1320" y1="500" x2="1250" y2="500" stroke="#15803d" stroke-width="1.8" stroke-dasharray="8,5" marker-end="url(#arrow)" />
+<rect x="1217.8" y="480.0" width="134.39999999999998" height="18" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="0.8" opacity="0.96"/>
+<text x="1285.0" y="493.0" font-family="Segoe UI, Arial" font-size="10.5" font-weight="600" fill="#15803d" text-anchor="middle">Stock/entrega/devolución</text>
+<path d="M 320 740 C 320 770, 1580 770, 1580 740" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="8,5" marker-end="url(#arrow)"/>
+<rect x="860" y="752" width="210" height="18" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="0.8" opacity="0.96"/>
+<text x="965" y="765" font-family="Segoe UI, Arial" font-size="10.5" font-weight="600" fill="#7c3aed" text-anchor="middle">Catálogo/precios/disponibilidad (opcional)</text>
+<line x1="370" y1="800" x2="370" y2="740" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="8,5" marker-end="url(#arrow)" />
+<rect x="325.0" y="750.0" width="90" height="18" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="0.8" opacity="0.96"/>
+<text x="370.0" y="763.0" font-family="Segoe UI, Arial" font-size="10.5" font-weight="600" fill="#6d28d9" text-anchor="middle">permisos/config</text>
+<line x1="620" y1="860" x2="970" y2="740" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="8,5" marker-end="url(#arrow)" />
+<rect x="750.0" y="780.0" width="90" height="18" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="0.8" opacity="0.96"/>
+<text x="795.0" y="793.0" font-family="Segoe UI, Arial" font-size="10.5" font-weight="600" fill="#6d28d9" text-anchor="middle">permisos/config</text>
+<line x1="680" y1="940" x2="1580" y2="740" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="8,5" marker-end="url(#arrow)" />
+<rect x="1085.0" y="820.0" width="90" height="18" rx="4" fill="#ffffff" stroke="#6d28d9" stroke-width="0.8" opacity="0.96"/>
+<text x="1130.0" y="833.0" font-family="Segoe UI, Arial" font-size="10.5" font-weight="600" fill="#6d28d9" text-anchor="middle">permisos/config</text>
+<rect x="60" y="1050" width="1780" height="280" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+<text class="section" x="90" y="1082">Datos a definir para la integración (checklist para la próxima sesión)</text>
+<text x="90" y="1110" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">IDENTIDAD COMÚN (IDs compartidos)</text>
+<text x="90" y="1134" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- Cliente: ¿un maestro único o sincronizado?</text>
+<text x="90" y="1158" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- Contacto: ¿pertenece a cliente? ¿múltiples?</text>
+<text x="90" y="1182" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- Proyecto: ID origen CRM + ID Planner</text>
+<text x="90" y="1206" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- Usuario responsable comercial / operacional</text>
+<text x="90" y="1230" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- Catálogo de materiales: código/SKU único</text>
+<text x="560" y="1110" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">OFERTA TÉCNICA (CRM) -&gt; PLANNER</text>
+<text x="560" y="1134" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- ¿Qué campos de la oferta pasan al proyecto?</text>
+<text x="560" y="1158" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- ¿Las tareas ofertadas crean WBS automáticamente?</text>
+<text x="560" y="1182" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- ¿Qué pasa si la oferta se modifica después de aprobada?</text>
+<text x="560" y="1206" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- ¿Se aprueba 1 vez o por versiones?</text>
+<text x="560" y="1230" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- ¿Qué estados disparan la sincronización?</text>
+<text x="1030" y="1110" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">PLANNER -&gt; CRM (SEGUIMIENTO)</text>
+<text x="1030" y="1134" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- % avance: ¿del proyecto o por actividad/tarea?</text>
+<text x="1030" y="1158" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- ¿Qué hitos se muestran al comercial?</text>
+<text x="1030" y="1182" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- Fechas reales vs estimadas</text>
+<text x="1030" y="1206" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- Incidencias/observaciones visibles en CRM</text>
+<text x="1030" y="1230" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- ¿CRM solo lee o también puede comentar?</text>
+<text x="1500" y="1110" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#0f172a">INVENTARIO &lt;-&gt; PLANNER</text>
+<text x="1500" y="1134" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- ¿Reserva de stock al planificar o al aprobar?</text>
+<text x="1500" y="1158" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- Unidad de medida y equivalencias</text>
+<text x="1500" y="1182" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- Material consumible vs herramienta retornable</text>
+<text x="1500" y="1206" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- Quién autoriza salida/entrega</text>
+<text x="1500" y="1230" font-family="Segoe UI, Arial" font-size="11.5" fill="#334155">- Cómo impacta en costo del proyecto/oferta</text>
+<text x="90" y="1310" font-family="Segoe UI, Arial" font-size="11" fill="#64748b">Nota: el módulo "Planner / Operaciones" es el que ya existe hoy en este proyecto. CRM, Inventario y Administración transversal son la propuesta a definir.</text>
+</svg>

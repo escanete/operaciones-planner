@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1280" viewBox="0 0 1800 1280">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0,0 L0,6 L9,3 z" fill="#475569" />
+  </marker>
+  <style>
+    .note { font-family: Segoe UI, Arial; font-size: 12px; fill: #334155; }
+    .section { font-family: Segoe UI, Arial; font-size: 18px; font-weight: 700; fill: #0f172a; }
+  </style>
+</defs>
+<rect width="100%" height="100%" fill="#f1f5f9"/>
+<text x="900" y="42" font-family="Segoe UI, Arial" font-size="28" font-weight="800" fill="#0f172a" text-anchor="middle">Operaciones Planner - Esquema del sistema (datos + funciones)</text>
+<text x="900" y="66" font-family="Segoe UI, Arial" font-size="13" fill="#475569" text-anchor="middle">Fuente: código real del proyecto (schema Prisma + rutas + páginas). Archivo SVG: se puede importar/abrir en Visio para editar.</text>
+
+<text class="section" x="60" y="105">A. Jerarquía de trabajo (WBS / planificación)</text>
+<text class="section" x="980" y="105">B. Organización y recursos</text>
+<text class="section" x="60" y="760">C. Módulos / pantallas del sistema</text>
+<rect x="60" y="130" width="240" height="170" rx="10" ry="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+<rect x="60" y="130" width="240" height="34" rx="10" ry="10" fill="#1d4ed8"/>
+<rect x="60" y="150" width="240" height="14" fill="#1d4ed8"/>
+<text x="180.0" y="152" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">CLIENTE</text>
+<text x="72" y="184" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id (PK)</text>
+<text x="72" y="202" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">nombre (único)</text>
+<text x="72" y="220" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">codigo</text>
+<text x="72" y="238" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">direccion</text>
+<text x="72" y="256" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">contacto</text>
+<text x="72" y="274" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">email / telefono</text>
+<text x="72" y="292" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">activo</text>
+<rect x="360" y="130" width="280" height="250" rx="10" ry="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="360" y="130" width="280" height="34" rx="10" ry="10" fill="#2563eb"/>
+<rect x="360" y="150" width="280" height="14" fill="#2563eb"/>
+<text x="500.0" y="152" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">PROYECTO</text>
+<text x="372" y="184" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id (PK)</text>
+<text x="372" y="202" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">nombre, codigo (único)</text>
+<text x="372" y="220" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">clienteId (FK -&gt; Cliente)</text>
+<text x="372" y="238" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">estado (PLANIFICACION/ACTIVO/...)</text>
+<text x="372" y="256" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">fechaInicio / fechaFin</text>
+<text x="372" y="274" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">scheduledStart / scheduledEnd</text>
+<text x="372" y="292" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">percentComplete (0-100)</text>
+<text x="372" y="310" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">subprojectId (padre) FK</text>
+<text x="372" y="328" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">dependencies (predecesores)</text>
+<text x="372" y="346" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">relevante, color, activo</text>
+<rect x="700" y="130" width="260" height="170" rx="10" ry="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+<rect x="700" y="130" width="260" height="34" rx="10" ry="10" fill="#0891b2"/>
+<rect x="700" y="150" width="260" height="14" fill="#0891b2"/>
+<text x="830.0" y="152" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">ACTIVIDAD (WBS nivel 1)</text>
+<text x="712" y="184" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id (PK)</text>
+<text x="712" y="202" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">proyectoId (FK)  *depende de Proyecto*</text>
+<text x="712" y="220" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">nombre, descripcion, orden</text>
+<text x="712" y="238" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">fechaInicio / fechaFin</text>
+<text x="712" y="256" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">percentComplete (promedio tareas)</text>
+<text x="712" y="274" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">relevante</text>
+<rect x="1020" y="130" width="260" height="170" rx="10" ry="10" fill="#ecfeff" stroke="#0e7490" stroke-width="1.5"/>
+<rect x="1020" y="130" width="260" height="34" rx="10" ry="10" fill="#0e7490"/>
+<rect x="1020" y="150" width="260" height="14" fill="#0e7490"/>
+<text x="1150.0" y="152" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">TAREA (WBS nivel 2)</text>
+<text x="1032" y="184" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id (PK)</text>
+<text x="1032" y="202" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">actividadId (FK) *depende de Actividad*</text>
+<text x="1032" y="220" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">nombre, descripcion, orden</text>
+<text x="1032" y="238" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">fechaInicio / fechaFin</text>
+<text x="1032" y="256" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">completada / percentComplete</text>
+<text x="1032" y="274" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">relevante</text>
+<rect x="1340" y="130" width="260" height="150" rx="10" ry="10" fill="#ecfeff" stroke="#155e75" stroke-width="1.5"/>
+<rect x="1340" y="130" width="260" height="34" rx="10" ry="10" fill="#155e75"/>
+<rect x="1340" y="150" width="260" height="14" fill="#155e75"/>
+<text x="1470.0" y="152" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">SUBTAREA (WBS nivel 3)</text>
+<text x="1352" y="184" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id (PK)</text>
+<text x="1352" y="202" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">tareaId (FK)  *depende de Tarea*</text>
+<text x="1352" y="220" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">nombre, descripcion, orden</text>
+<text x="1352" y="238" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">completada (checkbox)</text>
+<text x="1352" y="256" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">relevante</text>
+<line x1="300" y1="215" x2="360" y2="215" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="288.0" y="205.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="330.0" y="217.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : N</text>
+<line x1="640" y1="215" x2="700" y2="215" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="628.0" y="205.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="670.0" y="217.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : N</text>
+<line x1="960" y1="215" x2="1020" y2="215" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="948.0" y="205.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="990.0" y="217.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : N</text>
+<line x1="1280" y1="205" x2="1340" y2="205" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1268.0" y="195.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="1310.0" y="207.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : N</text>
+<path d="M 500 130 C 500 90, 560 90, 560 130" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+<text x="530" y="88" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">subproyecto (padre)</text>
+<rect x="360" y="430" width="360" height="300" rx="10" ry="10" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+<rect x="360" y="430" width="360" height="34" rx="10" ry="10" fill="#c2410c"/>
+<rect x="360" y="450" width="360" height="14" fill="#c2410c"/>
+<text x="540.0" y="452" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">ASIGNACION (planificación / calendario)</text>
+<text x="372" y="484" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id (PK)</text>
+<text x="372" y="502" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">proyectoId (FK) *obligatorio*</text>
+<text x="372" y="520" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">recursoId (FK) *obligatorio*</text>
+<text x="372" y="538" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">tipoActividadId (FK) *obligatorio*</text>
+<text x="372" y="556" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">creadoPorId (FK -&gt; Usuario)</text>
+<text x="372" y="574" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">nombre (qué hace)</text>
+<text x="372" y="592" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">actividadId / tareaId / subtareaId (FK opcional)</text>
+<text x="372" y="610" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">fechaInicio / fechaFin, horaInicio/horaFin, todoDia</text>
+<text x="372" y="628" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">ubicacion, region, camionetaId (FK Recurso)</text>
+<text x="372" y="646" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">alojamiento, vueloId, prioridad, notas</text>
+<text x="372" y="664" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">estado: BORRADOR/CONFIRMADA/EN_CURSO/...</text>
+<text x="372" y="682" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">version (optimistic locking)</text>
+<text x="372" y="700" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">sync Outlook: graphEventId/estado/error</text>
+<line x1="500" y1="380" x2="500" y2="430" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="458.0" y="395.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="500.0" y="407.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : N</text>
+<line x1="830" y1="300" x2="650" y2="430" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="698.0" y="355.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="740.0" y="367.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">N : 1 opc.</text>
+<line x1="1150" y1="300" x2="700" y2="470" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+<rect x="883.0" y="375.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="925.0" y="387.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">N : 1 opc.</text>
+<line x1="1470" y1="280" x2="720" y2="500" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+<rect x="1053.0" y="380.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="1095.0" y="392.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">N : 1 opc.</text>
+<rect x="60" y="430" width="240" height="170" rx="10" ry="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+<rect x="60" y="430" width="240" height="34" rx="10" ry="10" fill="#15803d"/>
+<rect x="60" y="450" width="240" height="14" fill="#15803d"/>
+<text x="180.0" y="452" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">MATERIAL (por proyecto)</text>
+<text x="72" y="484" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id (PK)</text>
+<text x="72" y="502" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">proyectoId (FK) *depende de Proyecto*</text>
+<text x="72" y="520" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">nombre, categoria, cantidad, unidad</text>
+<text x="72" y="538" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">estado: PENDIENTE/SOLICITADO/ENTREGADO/...</text>
+<text x="72" y="556" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">catalogoId (FK opcional)</text>
+<text x="72" y="574" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">recursoId (FK activo opcional)</text>
+<text x="72" y="592" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">notas</text>
+<rect x="60" y="640" width="240" height="95" rx="10" ry="10" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
+<rect x="60" y="640" width="240" height="34" rx="10" ry="10" fill="#166534"/>
+<rect x="60" y="660" width="240" height="14" fill="#166534"/>
+<text x="180.0" y="662" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">MATERIAL_CATALOGO</text>
+<text x="72" y="694" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id (PK), nombre (único)</text>
+<text x="72" y="712" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">categoria, unidadBase, cantidadSugerida</text>
+<text x="72" y="730" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">recursoId (FK opcional)</text>
+<line x1="360" y1="350" x2="180" y2="430" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="228.0" y="380.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="270.0" y="392.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : N</text>
+<line x1="180" y1="640" x2="180" y2="600" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="138.0" y="610.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="180.0" y="622.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : N</text>
+<rect x="980" y="430" width="250" height="150" rx="10" ry="10" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5"/>
+<rect x="980" y="430" width="250" height="34" rx="10" ry="10" fill="#7e22ce"/>
+<rect x="980" y="450" width="250" height="14" fill="#7e22ce"/>
+<text x="1105.0" y="452" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">DEPARTAMENTO</text>
+<text x="992" y="484" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id (PK), nombre (único)</text>
+<text x="992" y="502" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">descripcion, color, orden</text>
+<text x="992" y="520" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">activo</text>
+<text x="992" y="538" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">agrupa equipos y recursos</text>
+<rect x="1280" y="430" width="240" height="150" rx="10" ry="10" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+<rect x="1280" y="430" width="240" height="34" rx="10" ry="10" fill="#9333ea"/>
+<rect x="1280" y="450" width="240" height="14" fill="#9333ea"/>
+<text x="1400.0" y="452" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">EQUIPO</text>
+<text x="1292" y="484" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id (PK)</text>
+<text x="1292" y="502" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">nombre (único por depto)</text>
+<text x="1292" y="520" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">departamentoId (FK)</text>
+<text x="1292" y="538" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">liderId (FK -&gt; Recurso)</text>
+<text x="1292" y="556" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">orden, activo</text>
+<rect x="980" y="620" width="300" height="240" rx="10" ry="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/>
+<rect x="980" y="620" width="300" height="34" rx="10" ry="10" fill="#6d28d9"/>
+<rect x="980" y="640" width="300" height="14" fill="#6d28d9"/>
+<text x="1130.0" y="642" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">RECURSO (persona/vehículo/equipo)</text>
+<text x="992" y="674" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id (PK), codigo, nombre, apellido</text>
+<text x="992" y="692" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">tipo: PERSONA/VEHICULO/EQUIPO_TECNICO/HERRAMIENTA/OTRO</text>
+<text x="992" y="710" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">departamentoId (FK), equipoId (FK), cargoId (FK)</text>
+<text x="992" y="728" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">email, telefono</text>
+<text x="992" y="746" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">patente/marca/modelo/capacidad</text>
+<text x="992" y="764" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">roleLevel, areaId, colorCalendario</text>
+<text x="992" y="782" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">fechaIngreso/fechaEgreso, activo</text>
+<text x="992" y="800" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">recibe asignaciones, ausencias, disponibilidad</text>
+<rect x="1320" y="620" width="220" height="100" rx="10" ry="10" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5"/>
+<rect x="1320" y="620" width="220" height="34" rx="10" ry="10" fill="#a855f7"/>
+<rect x="1320" y="640" width="220" height="14" fill="#a855f7"/>
+<text x="1430.0" y="642" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">CARGO</text>
+<text x="1332" y="674" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id (PK), nombre (único)</text>
+<text x="1332" y="692" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">nivel, color, activo</text>
+<rect x="1320" y="740" width="220" height="90" rx="10" ry="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<rect x="1320" y="740" width="220" height="34" rx="10" ry="10" fill="#64748b"/>
+<rect x="1320" y="760" width="220" height="14" fill="#64748b"/>
+<text x="1430.0" y="762" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">DISPONIBILIDAD</text>
+<text x="1332" y="794" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">recursoId (FK), diaSemana 1..7</text>
+<text x="1332" y="812" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">horaInicio/horaFin, activa</text>
+<rect x="1560" y="620" width="200" height="100" rx="10" ry="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<rect x="1560" y="620" width="200" height="34" rx="10" ry="10" fill="#64748b"/>
+<rect x="1560" y="640" width="200" height="14" fill="#64748b"/>
+<text x="1660.0" y="642" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">AUSENCIA</text>
+<text x="1572" y="674" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">recursoId (FK), tipo</text>
+<text x="1572" y="692" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">fechaInicio/fechaFin</text>
+<text x="1572" y="710" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">todoDia, aprobada</text>
+<rect x="1560" y="740" width="200" height="120" rx="10" ry="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+<rect x="1560" y="740" width="200" height="34" rx="10" ry="10" fill="#b91c1c"/>
+<rect x="1560" y="760" width="200" height="14" fill="#b91c1c"/>
+<text x="1660.0" y="762" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">USUARIO (cuenta)</text>
+<text x="1572" y="794" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id, email, nombre/apellido</text>
+<text x="1572" y="812" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">rol (SUPER_ADMIN..VISTA_SOLO)</text>
+<text x="1572" y="830" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">roleLevel, departmentId</text>
+<text x="1572" y="848" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">recursoId (FK opcional)</text>
+<text x="1572" y="866" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">activo</text>
+<line x1="1230" y1="505" x2="1280" y2="505" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1213.0" y="495.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="1255.0" y="507.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : N</text>
+<line x1="1100" y1="580" x2="1100" y2="620" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1058.0" y="590.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="1100.0" y="602.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : N</text>
+<line x1="1400" y1="580" x2="1240" y2="620" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1278.0" y="590.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="1320.0" y="602.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : N</text>
+<line x1="1320" y1="670" x2="1280" y2="700" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1258.0" y="675.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="1300.0" y="687.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">N : 1</text>
+<line x1="1280" y1="780" x2="1320" y2="785" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1258.0" y="772.5" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="1300.0" y="784.5" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : N</text>
+<line x1="1280" y1="660" x2="1560" y2="660" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1378.0" y="650.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="1420.0" y="662.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : N</text>
+<line x1="1280" y1="760" x2="1560" y2="790" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1378.0" y="765.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="1420.0" y="777.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">1 : 0..1</text>
+<rect x="760" y="620" width="180" height="120" rx="10" ry="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<rect x="760" y="620" width="180" height="34" rx="10" ry="10" fill="#ea580c"/>
+<rect x="760" y="640" width="180" height="14" fill="#ea580c"/>
+<text x="850.0" y="642" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">TIPO_ACTIVIDAD</text>
+<text x="772" y="674" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id, nombre (único)</text>
+<text x="772" y="692" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">color, icono</text>
+<text x="772" y="710" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">billable</text>
+<text x="772" y="728" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">requiereProyecto</text>
+<line x1="980" y1="700" x2="940" y2="700" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="918.0" y="690.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="960.0" y="702.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">N : 1</text>
+<line x1="760" y1="680" x2="720" y2="680" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="698.0" y="670.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="740.0" y="682.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">N : 1</text>
+<rect x="760" y="500" width="180" height="95" rx="10" ry="10" fill="#fefce8" stroke="#a16207" stroke-width="1.5"/>
+<rect x="760" y="500" width="180" height="34" rx="10" ry="10" fill="#a16207"/>
+<rect x="760" y="520" width="180" height="14" fill="#a16207"/>
+<text x="850.0" y="522" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">ETIQUETA (transversal)</text>
+<text x="772" y="554" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">id, nombre, color</text>
+<text x="772" y="572" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">aplica a: Proyecto, Actividad,</text>
+<text x="772" y="590" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Tarea, Subtarea, Asignacion</text>
+<line x1="760" y1="540" x2="640" y2="300" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+<rect x="658.0" y="410.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="700.0" y="422.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">N : N</text>
+<line x1="760" y1="560" x2="720" y2="560" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+<rect x="698.0" y="550.0" width="84" height="16" rx="4" fill="white" opacity="0.9"/>
+<text x="740.0" y="562.0" font-family="Segoe UI, Arial" font-size="10" fill="#334155" text-anchor="middle">N : N</text>
+<rect x="60" y="800" width="210" height="150" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="60" y="800" width="210" height="34" rx="10" ry="10" fill="#334155"/>
+<rect x="60" y="820" width="210" height="14" fill="#334155"/>
+<text x="165.0" y="822" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">Planificación</text>
+<text x="72" y="854" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Grilla recursos x tiempo</text>
+<text x="72" y="872" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Timeline / Disponibilidad / Tarjetas</text>
+<text x="72" y="890" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Gantt (MS Project)</text>
+<text x="72" y="908" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Crear/editar/mover asignación</text>
+<text x="72" y="926" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Validar conflictos</text>
+<text x="72" y="944" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Filtros + escalas de tiempo</text>
+<rect x="290" y="800" width="210" height="150" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="290" y="800" width="210" height="34" rx="10" ry="10" fill="#334155"/>
+<rect x="290" y="820" width="210" height="14" fill="#334155"/>
+<text x="395.0" y="822" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">Proyectos</text>
+<text x="302" y="854" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Listado + CRUD proyecto</text>
+<text x="302" y="872" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Detalle proyecto (WBS)</text>
+<text x="302" y="890" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Actividades/Tareas/Subtareas</text>
+<text x="302" y="908" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Materiales por proyecto</text>
+<text x="302" y="926" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Archivos SharePoint</text>
+<text x="302" y="944" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Importar MS Project XML</text>
+<rect x="520" y="800" width="210" height="150" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="520" y="800" width="210" height="34" rx="10" ry="10" fill="#334155"/>
+<rect x="520" y="820" width="210" height="14" fill="#334155"/>
+<text x="625.0" y="822" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">Mi Agenda</text>
+<text x="532" y="854" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Mis asignaciones (semana)</text>
+<text x="532" y="872" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Según recurso vinculado</text>
+<text x="532" y="890" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Conectar Outlook (device code)</text>
+<text x="532" y="908" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Estado sync calendario</text>
+<rect x="750" y="800" width="210" height="150" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="750" y="800" width="210" height="34" rx="10" ry="10" fill="#334155"/>
+<rect x="750" y="820" width="210" height="14" fill="#334155"/>
+<text x="855.0" y="822" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">Reportes</text>
+<text x="762" y="854" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Utilización de recursos</text>
+<text x="762" y="872" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Ocupación por proyectos</text>
+<text x="762" y="890" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Carga por equipos</text>
+<text x="762" y="908" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Próximos a vencer</text>
+<rect x="980" y="800" width="260" height="150" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="980" y="800" width="260" height="34" rx="10" ry="10" fill="#334155"/>
+<rect x="980" y="820" width="260" height="14" fill="#334155"/>
+<text x="1110.0" y="822" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">Administración</text>
+<text x="992" y="854" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Recursos / Departamentos / Equipos</text>
+<text x="992" y="872" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Cargos / Tipos actividad / Clientes</text>
+<text x="992" y="890" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Etiquetas / Catálogo materiales</text>
+<text x="992" y="908" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Usuarios y roles</text>
+<text x="992" y="926" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Auditoría</text>
+<rect x="1260" y="800" width="180" height="150" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="1260" y="800" width="180" height="34" rx="10" ry="10" fill="#334155"/>
+<rect x="1260" y="820" width="180" height="14" fill="#334155"/>
+<text x="1350.0" y="822" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">Acceso/Config</text>
+<text x="1272" y="854" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Login email+contraseña</text>
+<text x="1272" y="872" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Perfil de usuario</text>
+<text x="1272" y="890" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Configuración / contraseña</text>
+<text x="1272" y="908" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Roles y permisos</text>
+<rect x="1460" y="800" width="300" height="150" rx="10" ry="10" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+<rect x="1460" y="800" width="300" height="34" rx="10" ry="10" fill="#334155"/>
+<rect x="1460" y="820" width="300" height="14" fill="#334155"/>
+<text x="1610.0" y="822" font-family="Segoe UI, Arial" font-size="14" font-weight="700" fill="white" text-anchor="middle">Integraciones / Técnicas</text>
+<text x="1472" y="854" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Outlook Graph (sincronizar asignaciones)</text>
+<text x="1472" y="872" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">SharePoint (archivos por proyecto)</text>
+<text x="1472" y="890" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Zoho Projects (OAuth/mapeos, base)</text>
+<text x="1472" y="908" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">MCP local para Claude Desktop</text>
+<text x="1472" y="926" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">API Hono + Prisma + SQLite/Postgres</text>
+<text x="1472" y="944" font-family="Segoe UI, Arial" font-size="12" fill="#1f2937">Frontend React/Vite; deploy Vercel+Neon</text>
+<rect x="60" y="990" width="1700" height="250" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text class="section" x="80" y="1020">D. Reglas clave (para Visio)</text>
+<text class="note" x="80" y="1045">• Dependencia WBS: Subtarea depende de Tarea; Tarea depende de Actividad; Actividad depende de Proyecto. (borrado en cascada hacia abajo)</text>
+<text class="note" x="80" y="1069">• Asignación siempre pertenece a Proyecto + Recurso + TipoActividad + Usuario creador. El vínculo a Actividad/Tarea/Subtarea es OPCIONAL (si se borra el nodo WBS, la asignación queda).</text>
+<text class="note" x="80" y="1093">• Un Recurso puede ser PERSONA, VEHICULO, EQUIPO_TECNICO, HERRAMIENTA u OTRO. La camioneta de una asignación es un Recurso tipo VEHICULO.</text>
+<text class="note" x="80" y="1117">• Cliente tiene muchos Proyectos. Proyecto puede tener subproyectos (subprojectId) y dependencias (predecesores).</text>
+<text class="note" x="80" y="1141">• Material pertenece a Proyecto; opcionalmente viene de MaterialCatalogo y/o se vincula a un Recurso de inventario.</text>
+<text class="note" x="80" y="1165">• Etiquetas son transversales (N:N) a Proyecto, Actividad, Tarea, Subtarea y Asignacion.</text>
+<text class="note" x="80" y="1189">• Estados proyecto: PLANIFICACION/ACTIVO/EN_PAUSA/FINALIZADO/CANCELADO. Estados asignación: BORRADOR/CONFIRMADA/EN_CURSO/COMPLETADA/CANCELADA/CONFLICTO.</text>
+<text class="note" x="80" y="1213">• Conflictos validados: solape, exceso de jornada, vehículo ocupado, ausencia programada. Asignaciones usan campo version (optimistic locking).</text>
+</svg>

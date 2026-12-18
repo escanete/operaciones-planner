@@ -12,6 +12,10 @@ import { AdminPage } from '@/pages/AdminPage';
 import { PerfilPage } from '@/pages/PerfilPage';
 import { ConfiguracionPage } from '@/pages/ConfiguracionPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { CrmPage } from '@/pages/CrmPage';
+import { OfertaEditorPage } from '@/pages/OfertaEditorPage';
+import { OfertaPrintPage } from '@/pages/OfertaPrintPage';
+import { InventarioPage } from '@/pages/InventarioPage';
 
 function ProtectedRoute({ children, requiredRole }: { children: React.ReactNode; requiredRole?: string[] }) {
   const { user, isAuthenticated, isLoading } = useAuthStore();
@@ -79,6 +83,26 @@ export function App() {
         <Route path="perfil" element={<PerfilPage />} />
         <Route path="mi-agenda" element={<MiAgendaPage />} />
         <Route path="configuracion" element={<ConfiguracionPage />} />
+        <Route path="crm" element={
+          <ProtectedRoute requiredRole={['SUPER_ADMIN', 'ADMIN_DEPTO', 'PLANIFICADOR', 'COMERCIAL', 'GERENCIA', 'JEFE_AREA']}>
+            <CrmPage />
+          </ProtectedRoute>
+        } />
+        <Route path="crm/ofertas/:id" element={
+          <ProtectedRoute requiredRole={['SUPER_ADMIN', 'ADMIN_DEPTO', 'PLANIFICADOR', 'COMERCIAL', 'GERENCIA', 'JEFE_AREA']}>
+            <OfertaEditorPage />
+          </ProtectedRoute>
+        } />
+        <Route path="crm/ofertas/:id/print" element={
+          <ProtectedRoute requiredRole={['SUPER_ADMIN', 'ADMIN_DEPTO', 'PLANIFICADOR', 'COMERCIAL', 'GERENCIA', 'JEFE_AREA']}>
+            <OfertaPrintPage />
+          </ProtectedRoute>
+        } />
+        <Route path="inventario" element={
+          <ProtectedRoute requiredRole={['SUPER_ADMIN', 'ADMIN_DEPTO', 'PLANIFICADOR', 'COMERCIAL', 'GERENCIA', 'JEFE_AREA', 'OPERADOR']}>
+            <InventarioPage />
+          </ProtectedRoute>
+        } />
         <Route path="admin" element={
           <ProtectedRoute requiredRole={['SUPER_ADMIN', 'ADMIN_DEPTO']}>
             <AdminPage />

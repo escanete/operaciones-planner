@@ -90,8 +90,30 @@ model Cliente {
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
   proyectos Proyecto[]
+  contactos Contacto[]
+  ofertas   Oferta[]
+  inventarioItems InventarioItem[]
 
   @@map("clientes")
+}
+
+model Contacto {
+  id         String   @id @default(cuid())
+  clienteId  String
+  cliente    Cliente  @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  nombre     String
+  cargo      String?
+  email      String?
+  telefono   String?
+  esPrincipal Boolean @default(false)
+  activo     Boolean  @default(true)
+  notas      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  ofertas    Oferta[]
+
+  @@index([clienteId])
+  @@map("contactos")
 }
 
 model Proyecto {
@@ -124,6 +146,9 @@ model Proyecto {
   materiales Material[]
 
   etiquetas ProyectoEtiqueta[]
+  ofertas   Oferta[]
+  inventarioItems InventarioItem[]
+  inventarioMovimientos InventarioMovimiento[]
 
   @@index([clienteId])
   @@index([estado])
@@ -531,6 +556,11 @@ model User {
   recurso   Recurso? @relation(fields: [recursoId], references: [id], onDelete: SetNull)
 
   asignacionesCreadas Asignacion[]      @relation("AsignacionesCreadas")
+  ofertasCreadas      Oferta[]          @relation("OfertaCreada")
+  ofertasAprobadas    Oferta[]          @relation("OfertaAprobada")
+  inventarioResponsable InventarioItem[] @relation("InventarioResponsable")
+  inventarioMovimientosResponsable InventarioMovimiento[] @relation("InventarioMovimientoResponsable")
+  inventarioMovimientosCreados InventarioMovimiento[] @relation("InventarioMovimientoCreado")
   auditorias          Auditoria[]
   preferencias        UserPreferencias?
   sessions            Session[]
@@ -659,6 +689,104 @@ model Verification {
   updatedAt  DateTime @updatedAt
 
   @@map("verifications")
+}
+
+// ============================================
+// CRM: OFERTAS
+// ============================================
+
+model Oferta {
+  id             String    @id @default(cuid())
+  folio          String    // Ej: S24030-COF (sin versión)
+  version        Int       @default(1)
+  versionLabel   String    @default("1.0")
+  estado         String    @default("BORRADOR") // BORRADOR, EN_REVISION, APROBADA, RECHAZADA, ENVIADA
+  clienteId      String?
+  cliente        Cliente?  @relation(fields: [clienteId], references: [id], onDelete: SetNull)
+  contactoId     String?
+  contacto       Contacto? @relation(fields: [contactoId], references: [id], onDelete: SetNull)
+  titulo         String
+  referencia     String?
+  fechaEmision   DateTime?
+  validezDias    Int?
+  moneda         String?   @default("UF")
+  responsableId  String?
+  responsable    User?     @relation("OfertaCreada", fields: [responsableId], references: [id], onDelete: SetNull)
+  aprobadorId    String?
+  aprobador      User?     @relation("OfertaAprobada", fields: [aprobadorId], references: [id], onDelete: SetNull)
+  aprobadaAt     DateTime?
+  proyectoId     String?
+  proyecto       Proyecto? @relation(fields: [proyectoId], references: [id], onDelete: SetNull)
+  parentOfertaId String?
+  parentOferta   Oferta?   @relation("OfertaVersiones", fields: [parentOfertaId], references: [id], onDelete: SetNull)
+  versiones      Oferta[]  @relation("OfertaVersiones")
+  datosJson      String    @default("{}") // JSON: secciones formulario (ingenieria, campo, suministros, logistica, resumen, etc.)
+  totalOferta    Float?
+  notasInternas  String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([clienteId])
+  @@index([estado])
+  @@index([folio])
+  @@index([proyectoId])
+  @@map("ofertas")
+}
+
+// ============================================
+// INVENTARIO
+// ============================================
+
+model InventarioItem {
+  id           String   @id @default(cuid())
+  codigo       String?  @unique
+  nombre       String
+  tipo         String   @default("CONSUMIBLE") // CONSUMIBLE, ACTIVO
+  categoria    String?
+  unidad       String?  @default("UN")
+  stockActual  Float    @default(0)
+  stockMinimo  Float    @default(0)
+  estado       String   @default("DISPONIBLE") // DISPONIBLE, EN_USO, MANTENCION, BAJA
+  ubicacion    String?
+  serial       String?
+  responsableId String?
+  responsable  User?    @relation("InventarioResponsable", fields: [responsableId], references: [id], onDelete: SetNull)
+  proyectoId   String?
+  proyecto     Proyecto? @relation(fields: [proyectoId], references: [id], onDelete: SetNull)
+  clienteId    String?
+  cliente      Cliente? @relation(fields: [clienteId], references: [id], onDelete: SetNull)
+  costoRef     Float?
+  notas        String?
+  activo       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  movimientos  InventarioMovimiento[]
+
+  @@index([tipo, estado])
+  @@index([proyectoId])
+  @@index([clienteId])
+  @@map("inventario_items")
+}
+
+model InventarioMovimiento {
+  id          String   @id @default(cuid())
+  itemId      String
+  item        InventarioItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  tipo        String   // INGRESO, EGRESO, AJUSTE, ASIGNACION, DEVOLUCION, BAJA
+  cantidad    Float    @default(1)
+  fecha       DateTime @default(now())
+  proyectoId  String?
+  proyecto    Proyecto? @relation(fields: [proyectoId], references: [id], onDelete: SetNull)
+  responsableId String?
+  responsable User?    @relation("InventarioMovimientoResponsable", fields: [responsableId], references: [id], onDelete: SetNull)
+  notas       String?
+  createdById String?
+  createdBy   User?    @relation("InventarioMovimientoCreado", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+
+  @@index([itemId, fecha])
+  @@index([proyectoId])
+  @@map("inventario_movimientos")
 }
 
 // ============================================

@@ -11,7 +11,7 @@ export type ProyectoEstado = 'PLANIFICACION' | 'ACTIVO' | 'EN_PAUSA' | 'FINALIZA
 
 export type AsignacionEstado = 'BORRADOR' | 'CONFIRMADA' | 'EN_CURSO' | 'COMPLETADA' | 'CANCELADA' | 'CONFLICTO';
 
-export type Rol = 'SUPER_ADMIN' | 'ADMIN_DEPTO' | 'PLANIFICADOR' | 'COMERCIAL' | 'JEFE_AREA' | 'OPERADOR' | 'VISTA_SOLO';
+export type Rol = 'SUPER_ADMIN' | 'ADMIN_DEPTO' | 'PLANIFICADOR' | 'COMERCIAL' | 'GERENCIA' | 'JEFE_AREA' | 'OPERADOR' | 'VISTA_SOLO';
 
 export type AusenciaTipo = 'VACACIONES' | 'ENFERMEDAD' | 'PERMISO' | 'CAPACITACION' | 'COMISION_SERVICIO' | 'OTRO';
 
@@ -284,6 +284,56 @@ export interface Auditoria {
   ip?: string;
   userAgent?: string;
   createdAt: Date;
+}
+
+// ============================================
+// CRM
+// ============================================
+
+export type OfertaEstado = 'BORRADOR' | 'EN_REVISION' | 'APROBADA' | 'RECHAZADA' | 'ENVIADA';
+
+export interface Contacto {
+  id: string;
+  clienteId: string;
+  cliente?: Cliente;
+  nombre: string;
+  cargo?: string;
+  email?: string;
+  telefono?: string;
+  esPrincipal: boolean;
+  activo: boolean;
+  notas?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface Oferta {
+  id: string;
+  folio: string;          // Ej: S24030-COF
+  version: number;        // 1,2,3...
+  versionLabel: string;   // "1.0"
+  estado: OfertaEstado;
+  clienteId?: string;
+  cliente?: Cliente;
+  contactoId?: string;
+  contacto?: Contacto;
+  titulo: string;
+  referencia?: string;
+  fechaEmision?: string;
+  validezDias?: number;
+  moneda?: string;
+  responsableId?: string;
+  aprobadorId?: string;
+  aprobadaAt?: string;
+  proyectoId?: string;
+  proyecto?: Proyecto;
+  parentOfertaId?: string;
+  datosJson: string;      // JSON con secciones del formulario
+  totalOferta?: number;
+  notasInternas?: string;
+  creadoPorId?: string;
+  createdAt: Date | string;
+  updatedAt: Date | string;
 }
 
 // ============================================

@@ -6,6 +6,8 @@ import type {
   Cargo,
   TipoActividad,
   Cliente,
+  Contacto,
+  Oferta,
   Proyecto,
   Recurso,
   Asignacion,
@@ -815,4 +817,124 @@ export function useGraphEstado() {
     queryFn: () => api.get<GraphEstado>('/api/auth/msgraph/estado'),
     staleTime: 1000 * 60, // 1 minute
   });
+}
+
+// ============================================
+// CRM - CONTACTOS
+// ============================================
+export function useContactos(clienteId?: string) {
+  return useQuery({
+    queryKey: ['contactos', clienteId || 'all'],
+    queryFn: () => api.get<Contacto[]>(`/api/contactos${clienteId ? `?clienteId=${clienteId}` : ''}`),
+  });
+}
+
+export function useCreateContacto() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: Record<string, unknown>) => api.post<Contacto>('/api/contactos', data),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['contactos'] }); qc.invalidateQueries({ queryKey: ['clientes'] }); },
+  });
+}
+
+export function useUpdateContacto() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: Record<string, unknown> }) => api.put<Contacto>(`/api/contactos/${id}`, data),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['contactos'] }),
+  });
+}
+
+export function useDeleteContacto() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.delete(`/api/contactos/${id}`),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['contactos'] }); qc.invalidateQueries({ queryKey: ['clientes'] }); },
+  });
+}
+
+// ============================================
+// CRM - OFERTAS
+// ============================================
+export function useOfertas(filters?: { q?: string; estado?: string; clienteId?: string }) {
+  const params = new URLSearchParams();
+  if (filters?.q) params.set('q', filters.q);
+  if (filters?.estado) params.set('estado', filters.estado);
+  if (filters?.clienteId) params.set('clienteId', filters.clienteId);
+  const qs = params.toString();
+  return useQuery({
+    queryKey: ['ofertas', filters || {}],
+    queryFn: () => api.get<Oferta[]>(`/api/ofertas${qs ? `?${qs}` : ''}`),
+  });
+}
+
+export function useOferta(id: string) {
+  return useQuery({
+    queryKey: ['ofertas', id],
+    queryFn: () => api.get<Oferta & { _perms?: { canApprove: boolean; canSeeSensitive: boolean } }>(`/api/ofertas/${id}`),
+    enabled: !!id,
+  });
+}
+
+export function useCreateOferta() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (data: Record<string, unknown>) => api.post<Oferta>('/api/ofertas', data),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['ofertas'] }),
+  });
+}
+
+export function useUpdateOferta() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: Record<string, unknown> }) => api.put<Oferta>(`/api/ofertas/${id}`, data),
+    onSuccess: (_d, v) => { qc.invalidateQueries({ queryKey: ['ofertas'] }); qc.invalidateQueries({ queryKey: ['ofertas', v.id] }); },
+  });
+}
+
+export function useNuevaVersionOferta() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.post<Oferta>(`/api/ofertas/${id}/nueva-version`, {}),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['ofertas'] }),
+  });
+}
+
+export function useDeleteOferta() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.delete(`/api/ofertas/${id}`),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['ofertas'] }),
+  });
+}
+
+// ============================================
+// INVENTARIO
+// ============================================
+export function useInventarioItems(filters?: { q?: string; tipo?: string; estado?: string }) {
+  const params = new URLSearchParams();
+  if (filters?.q) params.set('q', filters.q);
+  if (filters?.tipo) params.set('tipo', filters.tipo);
+  if (filters?.estado) params.set('estado', filters.estado);
+  const qs = params.toString();
+  return useQuery({ queryKey: ['inventario-items', filters||{}], queryFn: () => api.get<any[]>(`/api/inventario/items${qs?`?${qs}`:''}`) });
+}
+export function useCreateInventarioItem() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: (data: Record<string,unknown>) => api.post('/api/inventario/items', data), onSuccess: () => qc.invalidateQueries({queryKey:['inventario-items']}) });
+}
+export function useUpdateInventarioItem() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: ({id,data}:{id:string;data:Record<string,unknown>}) => api.put(`/api/inventario/items/${id}`, data), onSuccess: () => { qc.invalidateQueries({queryKey:['inventario-items']}); qc.invalidateQueries({queryKey:['inventario-movs']}); } });
+}
+export function useDeleteInventarioItem() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: (id:string) => api.delete(`/api/inventario/items/${id}`), onSuccess: () => qc.invalidateQueries({queryKey:['inventario-items']}) });
+}
+export function useInventarioMovimientos(itemId?: string) {
+  return useQuery({ queryKey: ['inventario-movs', itemId], queryFn: () => api.get<any[]>(`/api/inventario/items/${itemId}/movimientos`), enabled: !!itemId });
+}
+export function useCreateInventarioMovimiento() {
+  const qc = useQueryClient();
+  return useMutation({ mutationFn: ({itemId,data}:{itemId:string;data:Record<string,unknown>}) => api.post(`/api/inventario/items/${itemId}/movimientos`, data), onSuccess: (_d,v) => { qc.invalidateQueries({queryKey:['inventario-items']}); qc.invalidateQueries({queryKey:['inventario-movs', v.itemId]}); } });
 }

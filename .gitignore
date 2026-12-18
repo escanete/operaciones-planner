@@ -23,3 +23,7 @@ Thumbs.db
 .DS_Store
 .vscode/
 .idea/
+
+# Recursos CRM internos (no commitear)
+RecursosCRM/
+
